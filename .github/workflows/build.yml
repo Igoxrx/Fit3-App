@@ -1,0 +1,21 @@
+name: Compilar APK
+
+on:
+  push:
+  workflow_dispatch:   # cria um botão "Run workflow" para rodar na mão
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # baixa o código do repositório
+      - uses: actions/setup-java@v4        # instala o Java 17
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4   # guarda cache do Gradle: a 2ª compilação é bem mais rápida
+      - run: ./gradlew assembleDebug           # compila o APK de teste
+      - uses: actions/upload-artifact@v4       # guarda o APK para baixar
+        with:
+          name: fit3-apk
+          path: app/build/outputs/apk/debug/*.apk
