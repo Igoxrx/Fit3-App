@@ -61,7 +61,7 @@ object Fit3NotificationCodec {
     }
 
     private fun ByteArrayOutputStream.body(value: String) {
-        val bytes = utf8Prefix(value, 100)
+        val bytes = utf8Prefix(value, 1000)
         write(4)
         write(bytes.size and 0xff)
         write(bytes.size ushr 8)
