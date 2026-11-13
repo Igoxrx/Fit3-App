@@ -1698,6 +1698,7 @@ private fun CompanionScreen(
                             }
                         }
                     }
+                    item { NotificationAppFilterCard() }
                 }
                 Page.POWER -> {
                     item { Text("Для стабильной связи разрешите Fit3 App работу в фоне. Некоторые оболочки дополнительно ограничивают автозапуск.",

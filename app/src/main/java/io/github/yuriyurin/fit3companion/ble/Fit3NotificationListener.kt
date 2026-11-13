@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import io.github.yuriyurin.fit3companion.NotificationAppFilter
 import io.github.yuriyurin.fit3companion.protocol.Fit3NotificationCodec
 import java.io.ByteArrayOutputStream
 
@@ -63,6 +64,7 @@ class Fit3NotificationListener : NotificationListenerService() {
 
     private fun shouldForward(sbn: StatusBarNotification): Boolean =
         sbn.packageName != packageName && !sbn.isOngoing &&
+            NotificationAppFilter.permits(this, sbn.packageName) &&
             !isMediaTransportNotification(sbn.notification) &&
             sbn.notification.visibility != Notification.VISIBILITY_SECRET &&
             (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) == 0
