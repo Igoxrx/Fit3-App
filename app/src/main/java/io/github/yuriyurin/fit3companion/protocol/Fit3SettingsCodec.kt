@@ -95,7 +95,8 @@ object Fit3SettingsCodec {
     private fun displayBool(param: Int, enabled: Boolean): ByteArray =
         SaMessageCodec.fixedRequest(MSG_DISPLAY, SaMessageCodec.boolParam(param, enabled))
 
-    val FIT3_SCREEN_TIMEOUTS_SECONDS = listOf(4, 7, 10, 15, 30)
+    // 60 s é experimental: o app oficial vai só até 30 s
+    val FIT3_SCREEN_TIMEOUTS_SECONDS = listOf(4, 7, 10, 15, 30, 60)
 
     fun setScreenTimeout(seconds: Int): ByteArray {
         require(seconds in FIT3_SCREEN_TIMEOUTS_SECONDS)

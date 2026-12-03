@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.yuriyurin.fit3companion"
         minSdk = 29
         targetSdk = 35
-        versionCode = 83
-        versionName = "0.7.0b12"
+        versionCode = 84
+        versionName = "0.7.0b13"
         testInstrumentationRunner = providers.gradleProperty("fit3TestRunner").getOrElse("io.github.yuriyurin.fit3companion.HealthStorageSmoke")
     }
 

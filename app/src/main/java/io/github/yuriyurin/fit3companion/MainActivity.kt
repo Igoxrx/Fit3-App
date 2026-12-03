@@ -1588,7 +1588,7 @@ private fun CompanionScreen(
                         DiscreteIntSettingSlider(
                             title = "Таймаут экрана",
                             value = snapshot.fullSettings.timeoutSeconds,
-                            values = listOf(4, 7, 10, 15, 30),
+                            values = io.github.yuriyurin.fit3companion.protocol.Fit3SettingsCodec.FIT3_SCREEN_TIMEOUTS_SECONDS,
                             enabled = snapshot.sapReady,
                             valueLabel = { "${it}с" },
                             onCommit = onTimeout,
